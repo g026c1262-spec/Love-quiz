@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2ヶ月記念日おめでとう！💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 190, 207, 0.55), transparent 30%),
+        radial-gradient(circle at 88% 15%, rgba(255, 160, 185, 0.35), transparent 28%),
+        linear-gradient(135deg, #fff7f7 0%, #ffe9ed 52%, #fff3f5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      color: #5c3a47;
+    }
+
+
+    .valentine-decor {
+      position: fixed;
+      top: 5vh;
+      font-size: clamp(24px, 5vw, 46px);
+      line-height: 1.7;
+      opacity: 0.9;
+      filter: drop-shadow(0 5px 6px rgba(220, 70, 105, 0.16));
+      pointer-events: none;
+      z-index: 1;
+      animation: floatDecor 3.5s ease-in-out infinite;
+    }
+
+    .decor-left { left: 2vw; transform: rotate(-9deg); }
+    .decor-right { right: 2vw; transform: rotate(9deg); animation-delay: 1s; }
+
+    .heart-garland {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: clamp(17px, 3vw, 25px);
+      letter-spacing: 3px;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .bear-illustration {
+      font-size: 66px;
+      line-height: 1.15;
+      margin: 12px auto 8px;
+      filter: drop-shadow(0 5px 4px rgba(160, 90, 80, 0.12));
+      animation: bounce 2s infinite;
+    }
+
+    .bear-small {
+      font-size: 38px;
+      line-height: 1.1;
+      margin: 8px auto 10px;
+    }
+
+    @keyframes floatDecor {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -9px; }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 30px 20px 24px;
+        min-height: 310px;
+      }
+      .valentine-decor {
+        top: 2vh;
+        font-size: 25px;
+      }
+      .heart-garland {
+        top: 7px;
+        font-size: 17px;
+      }
+      .bear-illustration { font-size: 58px; }
+      h1 { font-size: 18px; }
+      .sub-msg { margin-bottom: 16px; }
+      .btn-group { gap: 10px; }
+      button { padding: 10px 22px; font-size: 14px; }
+    }
+
+    /* Background floating hearts */
+    .bg-heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 20px;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Main Card */
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 30px;
+      padding: 34px 28px 30px;
+      width: 92%;
+      max-width: 560px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(255, 118, 165, 0.22);
+      border: 3px solid #fff;
+      position: relative;
+      z-index: 10;
+      transition: transform 0.3s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffedf3;
+      color: #ff5c8a;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .emoji-display {
+      font-size: 64px;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 20px;
+      line-height: 1.6;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #4a2b36;
+    }
+
+    .sub-msg {
+      font-size: 14px;
+      color: #ff5c8a;
+      font-weight: 700;
+      min-height: 24px;
+      margin-bottom: 24px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-height: 60px;
+    }
+
+    button {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 13px 26px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    #yesBtn, #noBtn, #startBtn {
+      background: linear-gradient(135deg, #ff6b9d, #ff477e);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 71, 126, 0.35);
+      z-index: 20;
+    }
+
+    #noBtn {
+      position: relative;
+      z-index: 30;
+    }
+
+    #yesBtn:hover, #noBtn:hover, #startBtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 24px rgba(255, 71, 126, 0.45);
+    }
+
+
+
+    .final-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #5c3a47;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f5d0dc;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: #ff5c8a;
+      width: 22px;
+      border-radius: 10px;
+    }
+
+    /* Confetti burst */
+    .confetti {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      z-index: 100;
+      animation: explode 1.8s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.2); opacity: 0; }
+    }
+
+    #passwordGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,190,207,.55), transparent 30%),
+        linear-gradient(135deg, #fff7f7, #ffe9ed 55%, #fff3f5);
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+    }
+    .password-box {
+      width: min(100%, 390px);
+      padding: 34px 25px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 15px 45px rgba(220,90,120,.16);
+      text-align: center;
+      color: #5c3a47;
+    }
+    .password-box h2 { margin-bottom: 10px; color: #e94f82; }
+    .password-box p { margin-bottom: 20px; }
+    #sitePassword {
+      width: 100%;
+      padding: 13px 15px;
+      border: 2px solid #ffd0dc;
+      border-radius: 14px;
+      font: inherit;
+      font-size: 16px;
+      outline: none;
+      text-align: center;
+      margin-bottom: 13px;
+    }
+    #passwordSubmit {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 14px;
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      font-size: 16px;
+      background: linear-gradient(135deg, #ff6b9d, #ff477e);
+      cursor: pointer;
+    }
+    #passwordError { min-height: 24px; margin: 12px 0 0; color: #e34d78; font-size: 13px; }
+
+  </style>
+</head>
+<body>
+  <div id="passwordGate">
+    <div class="password-box">
+      <div style="font-size:48px; margin-bottom:10px;">🔐💕</div>
+      <h2>秘密のページだよ♡</h2>
+      <p>パスワードを入力してね 🥰</p>
+      <input id="sitePassword" type="password" placeholder="Password" autocomplete="off">
+      <button id="passwordSubmit" type="button">開く 💗</button>
+      <p id="passwordError" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="valentine-decor decor-left" aria-hidden="true">💗 🎈 💖<br>💕</div>
+  <div class="valentine-decor decor-right" aria-hidden="true">💖 🎈 💗<br>💕</div>
+
+  <div class="card" id="card">
+    <div class="heart-garland" aria-hidden="true">💗 💖 💕 ❤️ 💗 💖</div>
+    <!-- Intro Screen -->
+    <div id="introScreen">
+      <div class="bear-illustration" aria-hidden="true">🧸🌹</div>
+      <div class="badge">2ヶ月記念日 💕</div>
+      <div class="emoji-display">💌</div>
+      <h1>yoko、ちょっとした<br>クイズ（質問）に答えてみない？</h1>
+      <p class="sub-msg">準備はいい？😆</p>
+      <div class="btn-group">
+        <button id="startBtn">やってみる！💕</button>
+      </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" style="display: none;">
+      <div class="bear-small" aria-hidden="true">🧸</div>
+      <div class="badge" id="badge">質問 1 / 5</div>
+      <div class="progress-dots" id="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="emoji-display" id="emoji">🤔</div>
+      <h1 id="question"></h1>
+      <p class="sub-msg" id="subMsg"></p>
+
+      <div class="btn-group" id="btnGroup">
+        <button id="yesBtn"></button>
+        <button id="noBtn"></button>
+      </div>
+    </div>
+
+    <!-- Final Screen -->
+    <div id="finalScreen" style="display: none;">
+      <div class="bear-small" aria-hidden="true">🧸🌹</div>
+      <div class="badge">Happy 2 Months 🫶</div>
+      <div class="emoji-display">🎉💖</div>
+      <h1>やったー！！<br>すっごく嬉しいっ！</h1>
+      <p class="final-text">
+        2ヶ月ありがとう〜！<br>
+        これからもよろしくねっ✨<br>
+        <span style="color: #ff477e; font-size: 19px;">yokoのこと、大好きだよ〜💕</span><br>
+        これからもずっと仲良くいようね。
+      </p>
+    </div>
+  </div>
+
+  <script>
+
+    // Simple surprise password gate (not secure authentication).
+    const SITE_PASSWORD = "yoko0919";
+    const passwordGate = document.getElementById("passwordGate");
+    const sitePassword = document.getElementById("sitePassword");
+    const passwordError = document.getElementById("passwordError");
+
+    function unlockSite() {
+      if (sitePassword.value === SITE_PASSWORD) {
+        passwordGate.style.display = "none";
+        document.getElementById("card").style.display = "block";
+      } else {
+        passwordError.textContent = "パスワードが違うよ〜 🥺";
+        sitePassword.value = "";
+        sitePassword.focus();
+      }
+    }
+
+    document.getElementById("card").style.display = "none";
+    document.getElementById("passwordSubmit").addEventListener("click", unlockSite);
+    sitePassword.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") unlockSite();
+    });
+
+    const steps = [
+      {
+        badge: "質問 1 / 5",
+        emoji: "🤔",
+        question: "私の一番好きな食べ物は、<br>どれでしょう？",
+        yesText: "アイス",
+        noText: "ケーキ"
+      },
+      {
+        badge: "質問 2 / 5",
+        emoji: "💭",
+        question: "じゃあ、私の一番好きな色は？",
+        yesText: "水色",
+        noText: "ピンク"
+      },
+      {
+        badge: "質問 3 / 5",
+        emoji: "🥺",
+        question: "大正解！私のことよく分かってるね〜！<br>そんなyokoに質問！2ヶ月記念日だけど、<br>私と一緒にいて楽しい？",
+        yesText: "楽しいよ！💕",
+        noText: "うん、楽しいかも？🥰"
+      },
+      {
+        badge: "質問 4 / 5",
+        emoji: "😆",
+        question: "ほんと？じゃあ、3ヶ月目も<br>いっぱい笑わせてくれる？",
+        yesText: "まかせて！💕",
+        noText: "頑張るね！💕"
+      },
+      {
+        badge: "質問 5 / 5",
+        emoji: "🫶",
+        question: "えへへ、やったぁ！これからも<br>いっぱい甘えさせてくれる？",
+        yesText: "もちろんだよ〜💕",
+        noText: "いいよ〜💕"
+      }
+    ];
+
+    const teaseMessages = [
+      "えっ…押し間違いだよね？🥺",
+      "そっちは壊れてまーすっ🙈",
+      "もう、いじわるしないで〜😭",
+      "こっちのボタン押してっ💕",
+      "逃げられないよ〜？😆"
+    ];
+
+    let currentStep = 0;
+    let teaseIndex = 0;
+    let yesScale = 1;
+
+    const introScreen = document.getElementById("introScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const finalScreen = document.getElementById("finalScreen");
+    const startBtn = document.getElementById("startBtn");
+
+    const badgeEl = document.getElementById("badge");
+    const emojiEl = document.getElementById("emoji");
+    const questionEl = document.getElementById("question");
+    const subMsgEl = document.getElementById("subMsg");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const dots = document.querySelectorAll(".dot");
+
+    // Floating background hearts
+    function createBgHearts() {
+      const hearts = ["💕", "💗", "💖", "💓", "✨"];
+      for (let i = 0; i < 16; i++) {
+        const heart = document.createElement("div");
+        heart.className = "bg-heart";
+        heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 6 + 6) + "s";
+        heart.style.animationDelay = (Math.random() * 6) + "s";
+        heart.style.fontSize = (Math.random() * 14 + 14) + "px";
+        document.body.appendChild(heart);
+      }
+    }
+    createBgHearts();
+
+    // Start Quiz
+    startBtn.addEventListener("click", () => {
+      introScreen.style.display = "none";
+      quizScreen.style.display = "block";
+      loadStep(0);
+    });
+
+    // Update UI for current step
+    function loadStep(index) {
+      const step = steps[index];
+      badgeEl.innerText = step.badge;
+      emojiEl.innerText = step.emoji;
+      questionEl.innerHTML = step.question;
+      yesBtn.innerText = step.yesText;
+      noBtn.innerText = step.noText;
+      subMsgEl.innerText = "";
+
+      // Reset buttons
+      yesScale = 1;
+      yesBtn.style.transform = `scale(1)`;
+      noBtn.style.position = "relative";
+      noBtn.style.left = "0";
+      noBtn.style.top = "0";
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+    }
+
+    // Runaway "No" button logic (mobile & desktop)
+    function moveNoButton(e) {
+      if (e) e.preventDefault();
+
+      const padding = 20;
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = window.innerWidth - btnRect.width - padding;
+      const maxY = window.innerHeight - btnRect.height - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+
+      subMsgEl.innerText = teaseMessages[teaseIndex % teaseMessages.length];
+      teaseIndex++;
+
+      yesScale = Math.min(yesScale + 0.08, 1.35);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton, { passive: false });
+    noBtn.addEventListener("click", moveNoButton);
+
+    // "Yes" button click
+    yesBtn.addEventListener("click", () => {
+      spawnConfetti();
+
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        loadStep(currentStep);
+      } else {
+        quizScreen.style.display = "none";
+        finalScreen.style.display = "block";
+        setTimeout(spawnConfetti, 300);
+        setTimeout(spawnConfetti, 700);
+      }
+    });
+
+    // Heart confetti explosion
+    function spawnConfetti() {
+      const emojis = ["💖", "💕", "✨", "🫶", "🎉", "🌸"];
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti";
+        el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = centerX + "px";
+        el.style.top = centerY + "px";
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 80 + Math.random() * 180;
+        const tx = Math.cos(angle) * distance + "px";
+        const ty = Math.sin(angle) * distance + "px";
+        const rot = (Math.random() - 0.5) * 360 + "deg";
+
+        el.style.setProperty("--tx", tx);
+        el.style.setProperty("--ty", ty);
+        el.style.setProperty("--rot", rot);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1800);
+      }
+    }
+  </script>
+</body>
+</html>
